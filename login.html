@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnLive — Login / Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white border-b px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-xl font-bold text-indigo-600">LearnLive</a>
+    <div class="flex gap-5 items-center text-sm font-medium">
+      <a href="index.html" class="hover:text-indigo-600">Home</a>
+      <a href="courses.html" class="hover:text-indigo-600">Courses</a>
+      <a href="dashboard.html" class="hover:text-indigo-600">Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="max-w-md mx-auto mt-12 bg-white p-8 rounded-xl shadow border">
+    <h2 class="text-2xl font-bold mb-6">Student Account</h2>
+    <input id="name" type="text" placeholder="Poora Naam (Signup ke liye)" class="w-full border p-3 rounded-lg mb-3" />
+    <input id="email" type="email" placeholder="Email Address" class="w-full border p-3 rounded-lg mb-3" />
+    <input id="password" type="password" placeholder="Password (min 6 chars)" class="w-full border p-3 rounded-lg mb-5" />
+    <div class="flex gap-3">
+      <button onclick="handleAuth('signup')" class="w-1/2 bg-slate-800 hover:bg-slate-900 text-white py-3 rounded-lg font-semibold">Signup</button>
+      <button onclick="handleAuth('login')" class="w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg font-semibold">Login</button>
+    </div>
+    <p id="msg" class="mt-4 text-sm text-center text-slate-600"></p>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:5000/api';
+
+    async function handleAuth(type) {
+      const payload = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      };
+      const res = await fetch(`${API_URL}/${type}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('msg').textContent = data.error || 'Kuch galat hua';
+        return;
+      }
+      if (data.token) {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      } else {
+        document.getElementById('msg').textContent = data.message;
+      }
+    }
+  </script>
+</body>
+</html>

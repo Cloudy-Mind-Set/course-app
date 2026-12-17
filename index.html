@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnLive — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <nav class="bg-white border-b px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-xl font-bold text-indigo-600">LearnLive</a>
+    <div class="flex gap-5 items-center text-sm font-medium">
+      <a href="index.html" class="text-indigo-600">Home</a>
+      <a href="courses.html" class="hover:text-indigo-600">Courses</a>
+      <a href="dashboard.html" class="hover:text-indigo-600">Dashboard</a>
+      <a id="auth-link" href="login.html" class="bg-indigo-600 text-white px-4 py-2 rounded-lg">Login</a>
+    </div>
+  </nav>
+
+  <section class="max-w-5xl mx-auto px-6 py-16 text-center">
+    <span class="bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full">Practical & Live Deployment</span>
+    <h1 class="text-4xl font-extrabold mt-4">Apne Skills Ko Real Projects Aur Live Websites Mein Badlein</h1>
+    <p class="text-slate-600 mt-4 max-w-2xl mx-auto">
+      Step-by-step backend, PostgreSQL database, Razorpay payments, aur cloud hosting seekhein.
+    </p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="courses.html" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg">Courses Dekhein</a>
+      <a href="dashboard.html" class="bg-white border border-slate-300 hover:bg-slate-100 font-semibold px-6 py-3 rounded-lg">Mera Dashboard</a>
+    </div>
+  </section>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const authLink = document.getElementById('auth-link');
+    if (token) {
+      authLink.textContent = 'Logout';
+      authLink.href = '#';
+      authLink.onclick = (e) => {
+        e.preventDefault();
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        location.reload();
+      };
+    }
+  </script>
+</body>
+</html>
